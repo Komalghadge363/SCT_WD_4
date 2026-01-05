@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced To-Do Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <div class="header">
+        <h2>📝 To-Do Manager App</h2>
+        <button onclick="toggleDark()">🌙</button>
+    </div>
+
+    <!-- Pending + Progress -->
+    <div class="progress-box">
+        <span id="pendingCount">Pending: 0</span>
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+    </div>
+
+    <!-- Add Task -->
+    <div class="todo-box">
+        <input id="taskInput" placeholder="Enter task">
+        <input type="date" id="dateInput">
+        <select id="category">
+            <option>Work</option>
+            <option>Study</option>
+            <option>Personal</option>
+        </select>
+        <select id="priority">
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+        </select>
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <!-- Search -->
+    <input id="searchInput" placeholder="🔍 Search tasks" onkeyup="renderTasks()">
+
+    <!-- Filters -->
+    <div class="filters">
+        <button onclick="setFilter('all')">All</button>
+        <button onclick="setFilter('pending')">Pending</button>
+        <button onclick="setFilter('completed')">Completed</button>
+    </div>
+
+    <!-- Task List -->
+    <ul id="taskList"></ul>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
